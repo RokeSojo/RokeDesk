@@ -1,10 +1,11 @@
 # RokeDesk privacy
 
-RokeDesk v1.1.2 is a Windows desktop app by RokeSojo. The app scans locally. It has no account, ads, analytics service or network upload. RokeSojo does not receive your drive usage, file names, game library or scan results.
+RokeDesk v1.1.3 is a Windows desktop app by RokeSojo. The app scans locally. It has no account, ads, analytics service or network upload. RokeSojo does not receive your drive usage, file names, game library or scan results.
 
 ## What the app reads
 
 * Storage views read local volume information, file paths, sizes, timestamps and file attributes. RokeDesk checks installed app registrations, running process names and names of shortcuts in Windows Recent to help identify items to protect.
+* Quick clean checks AppData and known cache locations. If you select a drive, it reads file and folder metadata across that volume. Folder contents uses the selected path and file dates from the current scan. Cleanup suggestions and the reasons for skipping a file stay local.
 * Games reads supported launcher records and local installation folders. Performance reads memory use and power settings. Optional Game mode periodically compares the foreground program's path with detected game locations while RokeDesk is running.
 * Search reads text from your clipboard only if you paste into the search box.
 

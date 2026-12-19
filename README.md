@@ -19,11 +19,19 @@ Quit any older copy from the system tray. Open the [Windows installer](https://g
 
 The GitHub downloads are unsigned. Windows may show **Unknown publisher** or a SmartScreen warning. [Check your download](GUIDE.md#check-your-download).
 
-![RokeDesk v1.1.2 showing four fictional drives in the Aurora theme](images/overview.png)
+![RokeDesk v1.1.3 showing four fictional drives in the Aurora theme](images/overview.png)
+
+## Look inside AppData
+
+A large app folder can contain both saved work and files the app can rebuild. Sort **AppData** by **Cleanup** to find the biggest groups of caches, logs and crash reports. Click a cleanup size to choose files inside the folder. The folder itself can stay protected.
+
+![Sample AppData folders sorted by estimated cleanup size](images/appdata.png)
+
+**Quick clean** checks Local, LocalLow and Roaming for common file types and folder patterns. Choose **Scan a drive** to include portable apps and other locations. Open the scan report to check exclusions. Use **All ages** only after you close affected apps and check recent files.
 
 ## Where did the space go?
 
-Open **Folder growth** and choose your drive. The first scan shows files added or changed in the last 24 hours. Open any folder to see individual names, dates and sizes. A second scan lets you compare free space and folder changes. [See how the dates work](GUIDE.md#find-what-changed).
+Open **Folder growth** and choose your drive. The first scan shows files added or changed in the last 24 hours. Open any folder to see individual names, dates and sizes. Select **Choose files to delete** to review individual files from that result. A second scan lets you compare free space and folder changes. [See how the dates work](GUIDE.md#find-what-changed).
 
 ![New and changed files on a fictional drive](images/growth.png)
 
@@ -46,11 +54,13 @@ Hover over a drive ring to see its usage. Click the ring or its row to find larg
 | Feature | What it does |
 | --- | --- |
 | [Cleanup risk](images/risks.png) | Sort by the impact of removal. Protected items cannot be selected. |
-| [Quick clean](images/cleanup.png) | Check individual cache and temporary files. Confirmed deletions skip the Recycle Bin. |
-| [Folder growth](images/growth.png) | Review recent files or compare the sizes recorded on two scans. |
+| [Quick clean](images/cleanup.png) | Review caches, logs, crash reports and temporary files by type and risk. |
+| [Folder contents](images/contents.png) | Open an AppData folder or a Folder growth result. Hide protected files to focus on items you can select. |
 | [Installed apps](images/programs.png) | Search by publisher or app name and review uninstall options. Windows or the game launcher handles removal. |
 | Holding area | Put selected files or app folders aside on the same drive. Restore them or confirm permanent deletion to release space. |
 | [Game mode](images/performance.png) | Pause RokeDesk scans during play. Optionally use the High performance plan on supported PCs while plugged in. |
+
+**Review deletion** is available in Large files, AppData and Folder contents. Check the paths, tick the confirmation box and choose **Continue**. **Delete forever** skips the Recycle Bin. If you have doubts, leave the files in place.
 
 All screenshots use fictional data. Scans stay on your PC.
 

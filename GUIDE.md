@@ -6,11 +6,11 @@
 
 Quit earlier copies, including any standalone EXE. If the RokeDesk icon is in the system tray, right-click it and choose **Quit RokeDesk**. Open the MSI, choose **Install** or **Update** and leave **Open RokeDesk after setup** checked to start the app. Silent installs do not open a window.
 
-Find **RokeDesk** in Start. The number beside **About** should read **v1.1.2**. If an earlier copy is still running, close it and choose **Retry**. Updating keeps your preferences and held files.
+Find **RokeDesk** in Start. The number beside **About** should read **v1.1.3**. If an earlier copy is still running, close it and choose **Retry**. Updating keeps your preferences and held files.
 
 ## Check your download
 
-RokeDesk v1.1.2 has no digital signature. Windows may warn that the publisher is unknown. A matching SHA-256 checksum tells you the file matches this release. It cannot verify the publisher's identity.
+RokeDesk v1.1.3 has no digital signature. Windows may warn that the publisher is unknown. A matching SHA-256 checksum tells you the file matches this release. It cannot verify the publisher's identity.
 
 Open PowerShell in the folder containing your download. Run the command for the file you chose.
 
@@ -22,7 +22,7 @@ Get-FileHash .\RokeDesk-Setup-x64.msi -Algorithm SHA256
 Get-FileHash .\RokeDesk.exe -Algorithm SHA256
 ~~~
 
-Compare the full hash with [SHA256SUMS.txt](https://github.com/RokeSojo/RokeDesk/releases/download/v1.1.2/SHA256SUMS.txt) for v1.1.2. If the values differ or Windows blocks the app, stop and [contact RokeSojo](mailto:contact@rokesojo.com). Leave Windows security protections enabled.
+Compare the full hash with [SHA256SUMS.txt](https://github.com/RokeSojo/RokeDesk/releases/download/v1.1.3/SHA256SUMS.txt) for v1.1.3. If the values differ or Windows blocks the app, stop and [contact RokeSojo](mailto:contact@rokesojo.com). Leave Windows security protections enabled.
 
 ## Your first scan
 
@@ -58,31 +58,57 @@ Select the **Risk** heading to sort. Use **All risks** to filter. Choosing one l
 | Level | What to check |
 | --- | --- |
 | Low | Recognized caches that apps usually rebuild. Close the app first. Downloads may be needed again. |
-| Medium | Logs, temporary files, installers, package caches and shaders. Check whether you need a report, a specific version or an offline copy. Shader rebuilds may cause stutter. |
-| High | Personal files, archives, app folders and other items that could contain your only copy. Check your backup. |
+| Medium | Logs, temporary files, installers and shaders. Check whether you need a report, a specific version or an offline copy. Shader rebuilds may cause stutter. |
+| High | Personal files, potential leftovers, offline web data, package downloads, recent caches and uncertain matches. Check your backup. |
 | Protected | Inspect only. Includes kept paths, some recent matches, known app data and unsupported types. |
 
 The levels estimate the impact of deleting an item. They do not measure malware risk.
 
 ## How to get space back
 
-**Large files** starts at 100 MB. Set the minimum as low as 1 MB. The headline includes protected files. For some personal files, **Review anyway** enables a high-risk review. It leaves the file unselected. Select the item and confirm a move before it goes to Holding. A file under Windows, in an installed game or marked read-only remains protected.
+### Quick clean
 
-**AppData** checks Local, Roaming and LocalLow. RokeDesk remembers when a folder had an exact match to an installed application. If a later scan finds no match, the detail view explains the change. Always check the folder before deciding whether to move it. **Quick clean** checks Spotify browser caches separately from its offline tracks and local account files.
+The default scan checks Local, LocalLow and Roaming, known development caches and common Steam shader locations. RokeDesk recognizes folder structures such as Chromium web caches, even for an unfamiliar app. A name match alone can be misleading. Check the group, full location and file names.
 
-**Large files, Smart review and AppData** move your selections to the holding area on the same drive. Moving a folder can affect app settings or game saves. Keep a separate backup of important files. Try the apps you normally use before deleting anything.
+Use **Scan a drive** to search a local volume for additional logs, crash reports, caches and temporary files. This scan covers the selected drive only. Unfamiliar locations outside AppData get a high risk rating. Choose **Scan a drive** again and select **Scan AppData and known caches** to return to the default.
 
-In **Holding area**, select items and choose **Restore** to return them to their original locations. If an app has recreated the original path, RokeDesk refuses to overwrite it. Check both copies. To release space, select **Review deletion**, check each path and confirm. Only the final **Delete forever** button starts permanent deletion.
+![Choosing a local drive for a cleanup scan](images/scan-drive.png)
 
-**Quick clean** skips the holding area. Open a row to choose individual files. Temporary files must be at least seven days old. Review the selection and confirm permanent deletion. Both permanent deletion paths bypass the Recycle Bin.
+The age filter uses the later of creation and modification. Temporary files and package caches have a seven day minimum unless you choose **All ages**. Files less than a day old can still be active. A group containing such files is high risk. Keep any offline files you rely on. Close affected apps before deleting caches.
+
+Open a group to review individual files. **Select low + medium** marks only visible low and medium risk groups. It leaves any high risk groups you selected yourself checked. **Scan report** counts excluded files and lists paths that could not be scanned. Use its Windows storage and Recycle Bin buttons to review system cleanup separately.
+
+### AppData
+
+Select **Cleanup** to sort by the estimated size of potential cleanup files at any age. **Size** shows the entire readable folder. The two columns overlap. A protected folder can contain removable files.
+
+![AppData with the Cleanup column selected](images/appdata.png)
+
+Click a cleanup size or open a row and choose **Browse files**. **Hide protected files** narrows the list. Use search or filter by type and risk to choose individual files. **Back to AppData** restores the folder list and search. Loose files sit directly inside Local, LocalLow or Roaming.
+
+![Choosing two diagnostic files and leaving the app database and backup in place](images/contents.png)
+
+RokeDesk remembers when a folder had an exact match to an installed application. If a later scan finds no match, the detail view explains the change. Portable apps may still use the folder. Selecting a whole folder includes every file inside it, including settings. Check the contents first.
+
+### Large files
+
+The default minimum is 100 MB. Set it as low as 1 MB. The headline includes protected files. For some personal files, **Review anyway** enables a high risk review and leaves the file unselected. A file under Windows, inside a game installation or marked read-only remains protected.
+
+### Deletion and recovery
+
+**Review deletion** in AppData, Large files or Folder contents lets you remove selected items directly. **Review cleanup** in Quick clean also deletes directly. Inspect the paths, check the confirmation box, select **Continue** and then **Delete forever**. This skips the Recycle Bin. RokeDesk checks the selection again and reports files that changed or could not be removed. The total reflects file sizes. The increase in free space may differ.
+
+For eligible personal files and unmatched app folders, **Move to holding** keeps the original data on the same drive. Smart review uses the holding area too. Moving an app folder can reset settings. Keep a separate backup and try the apps you normally use before deleting anything.
+
+In **Holding area**, select items and choose **Restore** to return them to their original locations. If an app has recreated the original path, RokeDesk refuses to overwrite it. Check both copies. To release space, select **Review deletion** and confirm permanent deletion.
 
 ## Find what changed
 
-Open **Folder growth**, pick a drive and start with **24 hours**. You can also choose 48 hours, 7 days or 30 days. Open a row for file names, local times and sizes. In a regular scan, choose a file to select it in Explorer.
+Open **Folder growth**, pick a drive and start with **24 hours**. You can also choose 48 hours, 7 days or 30 days. Open a row for file names, local times and sizes. In a regular scan, choose a file to locate it in Explorer. Use **Choose files to delete** to review the files from the selected activity row. RokeDesk checks the original file list again. A new or changed file needs a fresh scan. In **Compare**, you can browse all files directly in that folder, including older ones. Subfolders appear separately.
 
 * **Added** counts files with a Windows creation time inside the selected period. Copying, moving, restoring or updating files can change those dates.
 * **Changed** lists older files modified during that period. The size is what the file measures now. A small edit to a 10 GB video can put all 10 GB in this column.
-* **Compare** shows the change in free space and the size change of folders measured on both scans. The first regular scan in v1.1.2 establishes the baseline. Each folder counts its direct files. New, removed and partially read folders lack comparable totals. Compression, sparse files and multiple links can also affect the difference.
+* **Compare** shows the change in free space and the size change of folders measured on both scans. The first completed scan establishes the baseline. Each folder counts its direct files. New, removed and partially read folders lack comparable totals. Compression, sparse files and multiple links can also affect the difference.
 
 ![Recent activity on a sample drive](images/growth.png)
 
