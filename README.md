@@ -5,7 +5,7 @@
   </picture>
 </p>
 <h1 align="center">RokeDesk</h1>
-<p align="center">Pick a drive, set a space goal and see which files could get you there.</p>
+<p align="center">See what grew, what you can clear and which games could fit on another drive.</p>
 <p align="center">
   <a href="https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi"><img src="images/download.svg" width="270" alt="Download RokeDesk for Windows x64"></a>
 </p>
@@ -15,25 +15,34 @@
   <a href="https://github.com/RokeSojo/RokeDesk/releases/latest">Release notes</a>
 </p>
 
-Open the [Windows installer](https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi), choose **Install**, then open **RokeDesk** from Start. Setup adds the app for your Windows account. It leaves your files alone.
+Open the [Windows installer](https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi), choose **Install** and launch **RokeDesk** from Start. For an update, quit RokeDesk in the tray before running setup.
 
-Version 1.0 is unsigned. Windows may show **Unknown publisher** or a SmartScreen warning. [Check your download](GUIDE.md#check-your-download) before running it.
+The GitHub downloads are unsigned. Windows may show **Unknown publisher** or a SmartScreen warning. [Check your download](GUIDE.md#check-your-download).
 
-![RokeDesk in the Glass theme showing used and free space on four sample drives](images/overview.png)
+![RokeDesk v1.1 showing four fictional drives in the Glass theme](images/overview.png)
 
-## Find room for the next download
+## Make room for a download
 
-Say you need 10 GB on your Windows drive. Choose **Set a space goal**, select the drive and pick **10 GB**. Smart review looks for files unchanged for at least 90 days. It checks Windows Recent and looks for signs that an app is still installed. Older installers and archives come first.
+Need 25 GB on C? Open **Smart review** and choose the drive and your goal.
 
-Open a suggestion to see why it came up. If you still need it, choose **Always keep**. Scans run locally and start with nothing selected.
+**Find suggestions** looks for older installers, archives and possible AppData leftovers. Open a row to see the evidence. Pick **Try another** to replace a suggestion or **Always keep** to protect a path. You decide what to move.
 
-| What you want to do | Where to start |
+**Compare games** looks for a game big enough to meet the goal and a second drive with enough free space. You can compare the estimated space left on each drive before opening your launcher.
+
+![A sample 25 GB goal and a game that could fit on another drive](images/games.png)
+
+## Review before deleting
+
+| Feature | What it does |
 | --- | --- |
-| Review large files and old app folders | **Large files** and **AppData** show paths, sizes and dates. Check unfamiliar folders in Explorer before moving them. |
-| Put something aside | **Holding area** lets you restore items. They still take up space on the original drive until you delete them permanently. |
-| Clear caches | **Quick clean** lets you review individual files. Confirmed deletions are permanent and skip the Recycle Bin. |
-| See what uses memory | **Performance** lists running apps and links to Windows startup, power and drive settings. |
+| [Cleanup risk](images/risks.png) | Sort by the impact of removal. Protected items cannot be selected. |
+| [Quick clean](images/cleanup.png) | Check individual cache and temporary files. Confirmed deletions skip the Recycle Bin. |
+| [Folder growth](images/growth.png) | Compare two scans to see which folders grew. Only folder identifiers, sizes and a scan time are saved. |
+| Holding area | Put selected files or app folders aside on the same drive. Restore them or confirm permanent deletion to release space. |
+| [Game mode](images/performance.png) | Pause RokeDesk scans during play. Optionally use the High performance plan on supported PCs while plugged in. |
 
-[First scan and recovery guide](GUIDE.md) · [Eight themes](images/themes.png) · [Report a problem](https://github.com/RokeSojo/RokeDesk/issues/new)
+All screenshots use fictional data. Scans stay on your PC.
+
+[User guide](GUIDE.md) · [Eight themes](images/themes.png) · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/RokeSojo/RokeDesk/issues/new)
 
 Made by [RokeSojo](https://rokesojo.com) · [contact@rokesojo.com](mailto:contact@rokesojo.com) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
