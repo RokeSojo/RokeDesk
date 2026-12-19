@@ -1,6 +1,6 @@
 # RokeDesk privacy
 
-RokeDesk v1.1.1 is a Windows desktop app by RokeSojo. The app scans locally. It has no account, ads, analytics service or network upload. RokeSojo does not receive your drive usage, file names, game library or scan results.
+RokeDesk v1.1.2 is a Windows desktop app by RokeSojo. The app scans locally. It has no account, ads, analytics service or network upload. RokeSojo does not receive your drive usage, file names, game library or scan results.
 
 ## What the app reads
 
@@ -10,7 +10,11 @@ RokeDesk v1.1.1 is a Windows desktop app by RokeSojo. The app scans locally. It 
 
 ## What stays on your PC
 
-Settings, the paths you mark to keep and recovery records are stored in `%LOCALAPPDATA%\RokeDesk`. Choosing Folder growth saves one local record per scanned volume with a scan time, folder identifiers derived from paths and size totals. The next completed scan replaces that record. Removing its `sizes-*.txt` file while RokeDesk is closed resets the comparison.
+Settings, the paths you mark to keep and recovery records are stored in `%LOCALAPPDATA%\RokeDesk`. Choosing Folder growth saves one local record per scanned volume with a scan time, available free space, hashed folder identifiers and size totals. The next completed scan replaces that record. Removing its `activity-*.txt` file while RokeDesk is closed resets the comparison.
+
+AppData saves hashed folder identifiers in `app-matches.txt` for folders previously matched to registered apps. Deleting that file with RokeDesk closed resets this history. Recent file lists, searches and scan reports are held in memory. An optional administrator inspection reads metadata without writing a snapshot or changing permissions.
+
+When you choose an uninstall option, RokeDesk opens the relevant Windows tool or Steam. These tools operate under their own privacy policies.
 
 Files you move to the holding area stay on their original drive. Local recovery records include the original location so you can restore each item. RokeDesk keeps these files until you restore them or confirm permanent deletion. Uninstalling the app leaves these files and records in place. See [uninstall and recovery](GUIDE.md#uninstall-and-recovery) before removing any app data.
 

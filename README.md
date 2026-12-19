@@ -19,7 +19,15 @@ Quit any older copy from the system tray. Open the [Windows installer](https://g
 
 The GitHub downloads are unsigned. Windows may show **Unknown publisher** or a SmartScreen warning. [Check your download](GUIDE.md#check-your-download).
 
-![RokeDesk v1.1.1 showing four fictional drives in the Glass theme](images/overview.png)
+![RokeDesk v1.1.2 showing four fictional drives in the Aurora theme](images/overview.png)
+
+## Where did the space go?
+
+Open **Folder growth** and choose your drive. The first scan shows files added or changed in the last 24 hours. Open any folder to see individual names, dates and sizes. A second scan lets you compare free space and folder changes. [See how the dates work](GUIDE.md#find-what-changed).
+
+![New and changed files on a fictional drive](images/growth.png)
+
+**Large files** includes protected locations in its totals. Open **Scan report** for skipped paths and reasons. An optional administrator scan can inspect more folders in a separate read-only window.
 
 ## Make room for a download
 
@@ -39,7 +47,8 @@ Hover over a drive ring to see its usage. Click the ring or its row to find larg
 | --- | --- |
 | [Cleanup risk](images/risks.png) | Sort by the impact of removal. Protected items cannot be selected. |
 | [Quick clean](images/cleanup.png) | Check individual cache and temporary files. Confirmed deletions skip the Recycle Bin. |
-| [Folder growth](images/growth.png) | Compare two scans to see which folders grew. Only folder identifiers, sizes and a scan time are saved. |
+| [Folder growth](images/growth.png) | Review recent files or compare the sizes recorded on two scans. |
+| [Installed apps](images/programs.png) | Search by publisher or app name and review uninstall options. Windows or the game launcher handles removal. |
 | Holding area | Put selected files or app folders aside on the same drive. Restore them or confirm permanent deletion to release space. |
 | [Game mode](images/performance.png) | Pause RokeDesk scans during play. Optionally use the High performance plan on supported PCs while plugged in. |
 

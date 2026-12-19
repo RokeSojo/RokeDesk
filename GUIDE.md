@@ -6,11 +6,11 @@
 
 Quit earlier copies, including any standalone EXE. If the RokeDesk icon is in the system tray, right-click it and choose **Quit RokeDesk**. Open the MSI, choose **Install** or **Update** and leave **Open RokeDesk after setup** checked to start the app. Silent installs do not open a window.
 
-Find **RokeDesk** in Start. The number beside **About** should read **v1.1.1**. If an earlier copy is still running, close it and choose **Retry**. Updating keeps your preferences and held files.
+Find **RokeDesk** in Start. The number beside **About** should read **v1.1.2**. If an earlier copy is still running, close it and choose **Retry**. Updating keeps your preferences and held files.
 
 ## Check your download
 
-RokeDesk v1.1.1 has no digital signature. Windows may warn that the publisher is unknown. A matching SHA-256 checksum tells you the file matches this release. It cannot verify the publisher's identity.
+RokeDesk v1.1.2 has no digital signature. Windows may warn that the publisher is unknown. A matching SHA-256 checksum tells you the file matches this release. It cannot verify the publisher's identity.
 
 Open PowerShell in the folder containing your download. Run the command for the file you chose.
 
@@ -22,7 +22,7 @@ Get-FileHash .\RokeDesk-Setup-x64.msi -Algorithm SHA256
 Get-FileHash .\RokeDesk.exe -Algorithm SHA256
 ~~~
 
-Compare the full hash with [SHA256SUMS.txt](https://github.com/RokeSojo/RokeDesk/releases/download/v1.1.1/SHA256SUMS.txt) for v1.1.1. If the values differ or Windows blocks the app, stop and [contact RokeSojo](mailto:contact@rokesojo.com). Leave Windows security protections enabled.
+Compare the full hash with [SHA256SUMS.txt](https://github.com/RokeSojo/RokeDesk/releases/download/v1.1.2/SHA256SUMS.txt) for v1.1.2. If the values differ or Windows blocks the app, stop and [contact RokeSojo](mailto:contact@rokesojo.com). Leave Windows security protections enabled.
 
 ## Your first scan
 
@@ -66,7 +66,9 @@ The levels estimate the impact of deleting an item. They do not measure malware 
 
 ## How to get space back
 
-**Large files** scans a chosen local drive. Set the minimum size as low as 1 MB. **AppData** checks Local, Roaming and LocalLow. System, inaccessible, linked and cloud-only locations may be skipped. File size and space recovered can differ because of compression and shared storage.
+**Large files** starts at 100 MB. Set the minimum as low as 1 MB. The headline includes protected files. For some personal files, **Review anyway** enables a high-risk review. It leaves the file unselected. Select the item and confirm a move before it goes to Holding. A file under Windows, in an installed game or marked read-only remains protected.
+
+**AppData** checks Local, Roaming and LocalLow. RokeDesk remembers when a folder had an exact match to an installed application. If a later scan finds no match, the detail view explains the change. Always check the folder before deciding whether to move it. **Quick clean** checks Spotify browser caches separately from its offline tracks and local account files.
 
 **Large files, Smart review and AppData** move your selections to the holding area on the same drive. Moving a folder can affect app settings or game saves. Keep a separate backup of important files. Try the apps you normally use before deleting anything.
 
@@ -76,7 +78,35 @@ In **Holding area**, select items and choose **Restore** to return them to their
 
 ## Find what changed
 
-Choose **Folder growth** and select a drive. The first completed scan records sizes. Scan again later to see the largest increases first. The comparison covers readable folders at the drive root, in your profile and in AppData. New, removed and partially read folders are excluded from growth totals. A folder with less data does not cancel out growth elsewhere. This view cannot delete anything.
+Open **Folder growth**, pick a drive and start with **24 hours**. You can also choose 48 hours, 7 days or 30 days. Open a row for file names, local times and sizes. In a regular scan, choose a file to select it in Explorer.
+
+* **Added** counts files with a Windows creation time inside the selected period. Copying, moving, restoring or updating files can change those dates.
+* **Changed** lists older files modified during that period. The size is what the file measures now. A small edit to a 10 GB video can put all 10 GB in this column.
+* **Compare** shows the change in free space and the size change of folders measured on both scans. The first regular scan in v1.1.2 establishes the baseline. Each folder counts its direct files. New, removed and partially read folders lack comparable totals. Compression, sparse files and multiple links can also affect the difference.
+
+![Recent activity on a sample drive](images/growth.png)
+
+## Scan access
+
+Large files and Folder growth include read-only and hidden files, Windows folders and AppData. **Scan report** lists individual exceptions with their paths. Filter by **Access denied**, **Links & cloud** or **Other**. The report also counts files below the chosen size or older than the longest activity period. The scan does not follow links and mount points, download cloud placeholders or inspect other user profiles.
+
+For more access, tick **Request administrator access for a read-only scan** in the drive picker or choose **Scan as administrator** in the report. Windows asks for authorization. The separate window limits you to inspecting metadata. It cannot change file attributes, ownership, permissions, history, cleanup selections or system settings. Windows can still withhold access.
+
+![Sample scan report](images/report.png)
+
+## Search
+
+Press **Ctrl+F** or click the search field. Use **Ctrl+A** to replace a query. Select the question mark for examples.
+
+| Search | Result |
+| --- | --- |
+| `"studio setup" -backup` | Exact phrase, excluding matches for backup |
+| `drive:d ext:zip` | ZIP archives on D |
+| `>2gb age:>30d` | Items over 2 GB last changed more than 30 days ago |
+| `risk:low app:spotify` | Low risk Spotify caches |
+| `launcher:steam` | Games listed by Steam |
+
+For grouped results, the size filter applies to the whole row. A matching file name can surface its parent row. Open the row to review individual files.
 
 ## Games
 
@@ -86,9 +116,15 @@ Filter by launcher or search by name or path. Select a column to sort by title, 
 
 **Smart review** can compare game sizes with free space on other drives. It favors games with older reported play dates. The estimates exclude the extra space a launcher may require. Check the game details and use your launcher to move or uninstall it. RokeDesk does not move game installations.
 
+Choose **Uninstall game** in game details. For a verified Steam title this opens Steam's uninstall flow. For other launchers, find the title in Windows or use the launcher's own library. Check saves, mods and screenshots before you confirm removal.
+
+## Installed apps
+
+Search by app or publisher, then choose a row. A verified Windows Installer product opens the normal removal wizard. A Windows package opens its settings. Other desktop apps use the Windows app list. Windows controls the available uninstall options. RokeDesk never runs uninstall commands copied from the registry or deletes installation folders. Rescan after the uninstaller finishes.
+
 ## Settings and performance
 
-Choose **Settings** for Glass, Graphite, Midnight, Pine, Ember, Light, Linen or Ice. Turn on the tray option to keep RokeDesk available after closing the window. Closing to the tray stops scans. Right-click the tray icon to reopen or quit.
+Choose **Settings** for Aurora, Graphite, Midnight, Pine, Ember, Light, Linen or Ice. Turn on the tray option to keep RokeDesk available after closing the window. Closing to the tray stops scans. Right-click the tray icon to reopen or quit.
 
 ![RokeDesk theme picker and optional tray setting](images/themes.png)
 
