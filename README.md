@@ -5,7 +5,7 @@
   </picture>
 </p>
 <h1 align="center">RokeDesk</h1>
-<p align="center">See what grew, what you can clear and which games could fit on another drive.</p>
+<p align="center">Set a space goal, find what grew and decide which files to keep.</p>
 <p align="center">
   <a href="https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi"><img src="images/download.svg" width="270" alt="Download RokeDesk for Windows x64"></a>
 </p>
@@ -15,15 +15,17 @@
   <a href="https://github.com/RokeSojo/RokeDesk/releases/latest">Release notes</a>
 </p>
 
-Open the [Windows installer](https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi), choose **Install** and launch **RokeDesk** from Start. For an update, quit RokeDesk in the tray before running setup.
+Quit any older copy from the system tray. Open the [Windows installer](https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi) and choose **Install** or **Update**. RokeDesk opens automatically. You can also find it in Start.
 
 The GitHub downloads are unsigned. Windows may show **Unknown publisher** or a SmartScreen warning. [Check your download](GUIDE.md#check-your-download).
 
-![RokeDesk v1.1 showing four fictional drives in the Glass theme](images/overview.png)
+![RokeDesk v1.1.1 showing four fictional drives in the Glass theme](images/overview.png)
 
 ## Make room for a download
 
-Need 25 GB on C? Open **Smart review** and choose the drive and your goal.
+Need another 25 GB for a game? Pick **25 GB** on **Overview**. The preview shows what that would leave free on your fullest drive. Choose **Review goal** to switch drives or change the target.
+
+Hover over a drive ring to see its usage. Click the ring or its row to find large files. The [moving gradient](images/rings.mp4) stays inside the used portion. You can turn it off in **Settings**.
 
 **Find suggestions** looks for older installers, archives and possible AppData leftovers. Open a row to see the evidence. Pick **Try another** to replace a suggestion or **Always keep** to protect a path. You decide what to move.
 
@@ -42,6 +44,8 @@ Need 25 GB on C? Open **Smart review** and choose the drive and your goal.
 | [Game mode](images/performance.png) | Pause RokeDesk scans during play. Optionally use the High performance plan on supported PCs while plugged in. |
 
 All screenshots use fictional data. Scans stay on your PC.
+
+For a live map of disk activity and exact duplicate searches, see [RokeDesk X](https://github.com/RokeSojo/RokeDesk-X).
 
 [User guide](GUIDE.md) · [Eight themes](images/themes.png) · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/RokeSojo/RokeDesk/issues/new)
 

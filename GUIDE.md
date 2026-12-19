@@ -2,9 +2,15 @@
 
 [Get the Windows installer](https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk-Setup-x64.msi) or [run the standalone app](https://github.com/RokeSojo/RokeDesk/releases/latest/download/RokeDesk.exe). Both versions use the same local settings and holding area. The screenshots here use sample drives and files.
 
+## Install or update
+
+Quit earlier copies, including any standalone EXE. If the RokeDesk icon is in the system tray, right-click it and choose **Quit RokeDesk**. Open the MSI, choose **Install** or **Update** and leave **Open RokeDesk after setup** checked to start the app. Silent installs do not open a window.
+
+Find **RokeDesk** in Start. The number beside **About** should read **v1.1.1**. If an earlier copy is still running, close it and choose **Retry**. Updating keeps your preferences and held files.
+
 ## Check your download
 
-RokeDesk v1.1 has no digital signature. Windows may warn that the publisher is unknown. A matching SHA-256 checksum tells you the file matches this release. It cannot verify the publisher's identity.
+RokeDesk v1.1.1 has no digital signature. Windows may warn that the publisher is unknown. A matching SHA-256 checksum tells you the file matches this release. It cannot verify the publisher's identity.
 
 Open PowerShell in the folder containing your download. Run the command for the file you chose.
 
@@ -16,16 +22,22 @@ Get-FileHash .\RokeDesk-Setup-x64.msi -Algorithm SHA256
 Get-FileHash .\RokeDesk.exe -Algorithm SHA256
 ~~~
 
-Compare the full hash with [SHA256SUMS.txt](https://github.com/RokeSojo/RokeDesk/releases/download/v1.1/SHA256SUMS.txt) for v1.1. If the values differ or Windows blocks the app, stop and [contact RokeSojo](mailto:contact@rokesojo.com). Leave Windows security protections enabled.
+Compare the full hash with [SHA256SUMS.txt](https://github.com/RokeSojo/RokeDesk/releases/download/v1.1.1/SHA256SUMS.txt) for v1.1.1. If the values differ or Windows blocks the app, stop and [contact RokeSojo](mailto:contact@rokesojo.com). Leave Windows security protections enabled.
 
 ## Your first scan
 
-1. Open **Smart review**. Choose a drive and the amount of space you need.
+1. On **Overview**, select the amount you want to free. The preview uses the drive with the lowest percentage of free space. Choose **Review goal** to change drives. You can also open **Smart review** from the sidebar.
 2. Select **Find suggestions** for files or **Compare games** to see if moving a game would cover the goal.
 3. Open a result to inspect the location and the reason it appeared. Choose **Show in Explorer** to see it on disk.
 4. Select only items you recognize. RokeDesk starts each scan with nothing selected.
 
 ![Setting a 10 GB goal with personal media left out of the suggestions](images/goal.png)
+
+## Read the drive rings
+
+Each color matches a drive in the list. The filled length shows the fraction in use. The center shows total space used across all drives. Hover over a ring or a drive row for that drive’s percentage. Click to scan for large files. The chart shows up to five drives.
+
+The moving color is decorative. Choose **Settings** and clear **Animate drive rings** to stop it. Motion also pauses when minimized, while a dialog is open or when Windows animation effects are disabled.
 
 ## How suggestions work
 

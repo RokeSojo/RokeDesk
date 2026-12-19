@@ -1,6 +1,6 @@
 # RokeDesk privacy
 
-RokeDesk v1.1 is a Windows desktop app by RokeSojo. The app scans locally. It has no account, ads, analytics service or network upload. RokeSojo does not receive your drive usage, file names, game library or scan results.
+RokeDesk v1.1.1 is a Windows desktop app by RokeSojo. The app scans locally. It has no account, ads, analytics service or network upload. RokeSojo does not receive your drive usage, file names, game library or scan results.
 
 ## What the app reads
 
